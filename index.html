@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IGCSE Geography Revision</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -270px;
+  width: 270px;
+  height: 100%;
+  background: #0f172a;
+  color: white;
+  padding-top: 60px;
+  transition: 0.4s ease;
+  z-index: 1000;
+}
+
+.sidebar.open { left: 0; }
+
+.sidebar h4 {
+  padding: 10px 20px;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 20px;
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar a:hover { background: #1e293b; }
+
+.search-box {
+  width: 85%;
+  margin: 10px auto;
+  display: block;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+.content {
+  padding: 80px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.unit {
+  display: none;
+  animation: fadeSlide 0.5s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vocab-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.vocab-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.vocab-card:hover { transform: translateY(-5px); }
+
+.vocab-term { font-weight: bold; color: #1e293b; }
+.vocab-def { font-size: 14px; color: #475569; margin-top: 5px; }
+</style>
+</head>
+
+<body>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<div class="sidebar" id="sidebar">
+  <h4>Units</h4>
+  <a onclick="showUnit('population')">Population & Settlement</a>
+  <a onclick="showUnit('rivers')">Rivers & Coasts</a>
+
+  <h4>Tools</h4>
+  <input class="search-box" placeholder="Search vocabulary..." onkeyup="searchVocab(this.value)">
+</div>
+
+<div class="content">
+<h1>IGCSE Geography Vocabulary</h1>
+
+<!-- POPULATION -->
+<div id="population" class="unit">
+<h2>Population & Settlement</h2>
+
+<div class="vocab-list">
+
+<div class="vocab-card"><div class="vocab-term">Birth Rate</div><div class="vocab-def">Number of live births per 1000 people per year.</div></div>
+<div class="vocab-card"><div class="vocab-term">Death Rate</div><div class="vocab-def">Number of deaths per 1000 people per year.</div></div>
+<div class="vocab-card"><div class="vocab-term">Natural Increase</div><div class="vocab-def">When birth rate is higher than death rate.</div></div>
+<div class="vocab-card"><div class="vocab-term">Natural Decrease</div><div class="vocab-def">When death rate is higher than birth rate.</div></div>
+<div class="vocab-card"><div class="vocab-term">Population Density</div><div class="vocab-def">Number of people living per square kilometre.</div></div>
+<div class="vocab-card"><div class="vocab-term">Densely Populated</div><div class="vocab-def">Area with a high number of people per km².</div></div>
+<div class="vocab-card"><div class="vocab-term">Sparsely Populated</div><div class="vocab-def">Area with a low number of people per km².</div></div>
+<div class="vocab-card"><div class="vocab-term">Population Pyramid</div><div class="vocab-def">Graph showing age and sex structure of a population.</div></div>
+<div class="vocab-card"><div class="vocab-term">Dependency Ratio</div><div class="vocab-def">Ratio of dependents to working-age population.</div></div>
+<div class="vocab-card"><div class="vocab-term">Migration</div><div class="vocab-def">Movement of people from one place to another.</div></div>
+<div class="vocab-card"><div class="vocab-term">Urbanisation</div><div class="vocab-def">Increase in proportion of people living in cities.</div></div>
+<div class="vocab-card"><div class="vocab-term">Rural–Urban Migration</div><div class="vocab-def">Movement of people from countryside to cities.</div></div>
+<div class="vocab-card"><div class="vocab-term">Megacity</div><div class="vocab-def">City with a population over 10 million.</div></div>
+<div class="vocab-card"><div class="vocab-term">Settlement</div><div class="vocab-def">A place where people live and work.</div></div>
+
+</div>
+</div>
+
+<!-- RIVERS -->
+<div id="rivers" class="unit">
+<h2>Rivers & Coasts</h2>
+
+<div class="vocab-list">
+
+<div class="vocab-card"><div class="vocab-term">Drainage Basin</div><div class="vocab-def">Area of land drained by a river and its tributaries.</div></div>
+<div class="vocab-card"><div class="vocab-term">Watershed</div><div class="vocab-def">Boundary separating drainage basins.</div></div>
+<div class="vocab-card"><div class="vocab-term">Erosion</div><div class="vocab-def">Wearing away and removal of material.</div></div>
+<div class="vocab-card"><div class="vocab-term">Transportation</div><div class="vocab-def">Movement of eroded material.</div></div>
+<div class="vocab-card"><div class="vocab-term">Deposition</div><div class="vocab-def">Dropping of material when energy decreases.</div></div>
+<div class="vocab-card"><div class="vocab-term">Hydraulic Action</div><div class="vocab-def">Erosion caused by force of water.</div></div>
+<div class="vocab-card"><div class="vocab-term">Abrasion</div><div class="vocab-def">Rocks scraping against river bed and banks.</div></div>
+<div class="vocab-card"><div class="vocab-term">Attrition</div><div class="vocab-def">Rocks colliding and becoming smaller and rounder.</div></div>
+<div class="vocab-card"><div class="vocab-term">Meander</div><div class="vocab-def">A bend in a river.</div></div>
+<div class="vocab-card"><div class="vocab-term">Oxbow Lake</div><div class="vocab-def">Cut-off meander forming a lake.</div></div>
+<div class="vocab-card"><div class="vocab-term">Floodplain</div><div class="vocab-def">Flat land beside a river prone to flooding.</div></div>
+<div class="vocab-card"><div class="vocab-term">Levee</div><div class="vocab-def">Raised river bank formed by deposition.</div></div>
+<div class="vocab-card"><div class="vocab-term">V-shaped Valley</div><div class="vocab-def">Steep-sided valley in upper course of a river.</div></div>
+<div class="vocab-card"><div class="vocab-term">Tributary</div><div class="vocab-def">Small river that joins a larger one.</div></div>
+<div class="vocab-card"><div class="vocab-term">Confluence</div><div class="vocab-def">Point where two rivers meet.</div></div>
+<div class="vocab-card"><div class="vocab-term">Mouth</div><div class="vocab-def">Where a river flows into the sea or lake.</div></div>
+<div class="vocab-card"><div class="vocab-term">Distributary</div><div class="vocab-def">Channel that branches away from the main river.</div></div>
+<div class="vocab-card"><div class="vocab-term">Delta</div><div class="vocab-def">Landform at river mouth formed by deposition.</div></div>
+<div class="vocab-card"><div class="vocab-term">Traction</div><div class="vocab-def">Large rocks rolled along the river bed.</div></div>
+<div class="vocab-card"><div class="vocab-term">Saltation</div><div class="vocab-def">Small stones bouncing along the bed.</div></div>
+<div class="vocab-card"><div class="vocab-term">Suspension</div><div class="vocab-def">Fine material carried within the water.</div></div>
+<div class="vocab-card"><div class="vocab-term">Solution</div><div class="vocab-def">Dissolved minerals carried in water.</div></div>
+<div class="vocab-card"><div class="vocab-term">Interlocking Spurs</div><div class="vocab-def">Ridges that alternate from valley sides.</div></div>
+<div class="vocab-card"><div class="vocab-term">Long Profile</div><div class="vocab-def">Cross-section from river source to mouth.</div></div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+function showUnit(id) {
+  document.querySelectorAll(".unit").forEach(u => u.style.display = "none");
+  document.getElementById(id).style.display = "block";
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+function searchVocab(text) {
+  text = text.toLowerCase();
+  document.querySelectorAll(".vocab-card").forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(text) ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
